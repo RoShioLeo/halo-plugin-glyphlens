@@ -77,6 +77,13 @@ public final class LexiconStore {
                 .map(rule->new PublicRule(rule.character(),rule.candidate(),rule.contexts())).toList();
         });
     }
+    Mono<VersionedDocuments.Snapshot<State>> conversionSnapshot(){return documents.read(NAME,State.class,State::initial);}
+    List<PublicRule> conversionRules(State state,Map<String,List<String>> mapping,GlyphStore.State glyphState){
+        var defaults=glyphState.library()==null?catalog:new LexiconCatalog(glyphs.selected(glyphState).lexicon());
+        return merged(saved(state,mapping),defaults).values().stream().filter(Rule::enabled)
+            .filter(rule->{var values=mapping.getOrDefault(rule.character(),List.of());return values.size()>1&&values.contains(rule.candidate());})
+            .map(rule->new PublicRule(rule.character(),rule.candidate(),rule.contexts())).toList();
+    }
     private static List<String> contexts(Request request,Map<String,List<String>> mapping,String target) {
         if(request.contexts()==null || request.contexts().isEmpty() || request.contexts().size()>100)throw UnicodeInput.invalid("请填写 1 至 100 个简体词条");
         var result=new java.util.LinkedHashSet<String>();

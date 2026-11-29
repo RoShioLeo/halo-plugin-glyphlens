@@ -23,6 +23,16 @@ test {
         if (mockitoAgent != null) jvmArgs "-javaagent:${mockitoAgent.absolutePath}"
     }
 }
+
+tasks.register('generateConversionParity', Exec) {
+    inputs.files('tests/conversion-parity.mjs', 'web/engine.js', 'web/lexicon.js', 'web/review-document.js',
+        'dictionary/data/dictionary.json', 'dictionary/data/lexicon.json')
+    def fixture = layout.buildDirectory.file('generated-test-resources/conversion-parity.json')
+    outputs.file(fixture)
+    commandLine 'node', 'tests/conversion-parity.mjs', fixture.get().asFile.absolutePath
+}
+sourceSets.test.resources.srcDir(layout.buildDirectory.dir('generated-test-resources'))
+tasks.named('processTestResources') { dependsOn tasks.named('generateConversionParity') }
 tasks.named('processResources') {
     inputs.property('glyphlensVersion', project.version.toString())
     inputs.file('dictionary/VERSION')

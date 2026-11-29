@@ -5,6 +5,9 @@ metadata:
   labels:
     rbac.authorization.halo.run/aggregate-to-anonymous: "true"
 rules:
+  - apiGroups: ["api.glyphlens.lemonslice.cloud"]
+    resources: ["convert"]
+    verbs: ["create"]
   - nonResourceURLs: ["/tools/glyphlens", "/tools/glyphlens/**", "/tools/char", "/tools/char/**"]
     verbs: ["get"]
   - nonResourceURLs: ["/tools/glyphlens/feedback"]

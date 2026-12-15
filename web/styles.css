@@ -88,6 +88,7 @@ textarea[readonly] { background: var(--surface); }
 .primary-button:hover:not(:disabled) { background: var(--primary-hover); }
 .source-credit { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 32px; margin-top: 32px; padding: 16px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: var(--ls-label-font-size); line-height: 1.8; }
 .footer-thanks { margin-left: auto; text-align: right; }
+.credit-links::before { content: " · "; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--accent); text-decoration: underline; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -108,6 +109,9 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 .feedback-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 @media (max-width: 1200px) { .source-credit { padding-bottom: 64px; } }
 @media (max-width: 760px) {
+    .source-credit { flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding-bottom: 72px; }
+    .footer-thanks { margin-left: 0; text-align: left; }
+    .credit-links, #appVersion, #dictionaryVersion { white-space: nowrap; }
     .feedback-launcher { right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
     main { padding-bottom: 64px; }
     .shell { padding: 0 16px; }
@@ -123,4 +127,8 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
     .review-text { min-height: 180px; height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { .segmented-thumb { transition: none; } }
+@media (max-width: 390px) {
+    .credit-links { display: block; }
+    .credit-links::before { content: none; }
+}
 @media (max-width: 360px) { .controls .field { flex-basis: 100%; } }

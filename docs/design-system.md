@@ -2,6 +2,10 @@
 
 完整规则见[博客主题与界面规范](https://github.com/RoShioLeo/halo-theme-lemonglow/blob/main/docs/design-system.md)。工作区实施记录位于 `../../../docs/theme/plan.md`；本轮统一已于 2026-11-28 获得确认。本页记录字镜的适配关系。
 
+## 通用图标
+
+公开页使用本地 Lucide 1.96.0 图标，线宽 1.75，颜色跟随文字。导航 18px、常规操作 16px、辅助信息 14px。品牌与业务素材保持原样。手机独立按钮保留至少 44px 的点击区域。
+
 ## 角色映射
 
 | 统一角色 | 主题变量 | 字镜现有变量 |

@@ -16,3 +16,7 @@ MIT 声明仅适用于本项目原创代码，不替代各资料的原有许可�
 默认上下文消歧词条由维护者整理，参考官方辞典的词形与用法、教育部规范词形资料及故宫博物院专名资料；仅收录词形、候选字及来源链接，不复制释义或例句。具体参考见 `docs/LEXICON.md` 及 `dictionary/data/lexicon.json`。
 
 前台示例节录北宋沈括《梦溪笔谈》卷十八记活字印刷的原文，按[维基文库固定版本](https://zh.wikisource.org/w/index.php?title=夢溪筆談/卷18&oldid=7260838)录入，保留原有字形。
+
+## Lucide
+
+通用操作图标取自 [Lucide](https://lucide.dev/) 1.96.0，调整了尺寸和线宽。完整许可和署名见 [licenses/lucide-LICENSE.txt](licenses/lucide-LICENSE.txt)。
